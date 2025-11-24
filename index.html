@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICEEM - Désinfection UV-C SteriPro | Cliniques & Hôpitaux en Tunisie</title>
+    <style>
+        :root {
+            --color-primary: #208290;
+            --color-primary-hover: #1a6a78;
+            --color-secondary: #ff5459;
+            --color-light-bg: #f8f9fa;
+            --color-white: #ffffff;
+            --color-text: #1f2126;
+            --color-text-light: #626369;
+            --color-success: #22c55e;
+            --color-border: #e5e7eb;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            background: var(--color-white);
+        }
+
+        /* Sticky CTA Button */
+        .cta-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            box-shadow: 0 8px 16px rgba(32, 130, 144, 0.3);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .cta-fixed:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(32, 130, 144, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .cta-fixed {
+                bottom: 16px;
+                right: 16px;
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a5a6a 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 16px 24px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            margin-top: 4px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #22c55e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-video {
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: white;
+            color: var(--color-primary);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+        }
+
+        section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        section > .container > p:first-of-type {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        /* Problems Section */
+        .problems {
+            background: var(--color-light-bg);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-secondary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        .problem-card p {
+            color: var(--color-text-light);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background: white;
+            margin-top: 40px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table th {
+            background: var(--color-primary);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .comparison-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 14px;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--color-light-bg);
+        }
+
+        .check-mark {
+            color: var(--color-success);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--color-light-bg);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--color-border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-top: 4px solid var(--color-primary);
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(32, 130, 144, 0.15);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--color-primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 20px 0;
+        }
+
+        .pricing-price span {
+            font-size: 14px;
+            color: var(--color-text-light);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .pricing-card li {
+            padding: 8px 0;
+            color: var(--color-text-light);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pricing-card li::before {
+            content: '✓';
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            background: var(--color-primary);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-base);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .pricing-btn:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Social Proof Section */
+        .social-proof {
+            background: white;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .partner-logo {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-light-bg);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+        }
+
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial {
+            background: var(--color-light-bg);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            margin-bottom: 16px;
+            font-style: italic;
+            color: var(--color-text-light);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: 14px;
+        }
+
+        /* Quiz Section */
+        .quiz {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a5a6a 100%);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .quiz h2 {
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .quiz-step h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid transparent;
+            color: white;
+            padding: 12px 16px;
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+        }
+
+        .quiz-option.selected {
+            background: white;
+            color: var(--color-primary);
+            border-color: white;
+        }
+
+        .quiz-btn {
+            width: 100%;
+            background: white;
+            color: var(--color-primary);
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .quiz-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .quiz-result {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-text);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .quiz-result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 16px 0;
+        }
+
+        .result-subtext {
+            font-size: 14px;
+            color: var(--color-text-light);
+            margin: 12px 0 24px 0;
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: var(--color-light-bg);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 16px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--color-light-bg);
+        }
+
+        .faq-toggle {
+            color: var(--color-primary);
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 20px;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-light);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a5a6a 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--color-primary);
+            font-size: 16px;
+            padding: 14px 40px;
+        }
+
+        .urgency-text {
+            font-size: 13px;
+            margin-top: 16px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-text);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .footer-section a, .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            section h2 {
+                font-size: 26px;
+            }
+
+            .hero-stats {
+                gap: 16px;
+            }
+
+            .stat {
+                padding: 12px 16px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky CTA Button -->
+    <button class="cta-fixed" onclick="scrollToQuiz()">📊 Simulation Gratuite</button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✓ Validé par le Ministère de la Santé Tunisien</div>
+            <h1>Sécurisez l'Hygiène de Votre Clinique et Optimisez Vos Coûts</h1>
+            <p class="hero-subtitle">La Désinfection Log₆ sans l'Investissement Lourd</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">99.9999%</span>
+                    <span class="stat-label">Efficacité</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">10 min</span>
+                    <span class="stat-label">Pour 30m²</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">Dès 500 DT</span>
+                    <span class="stat-label">Par mois</span>
+                </div>
+            </div>
+
+            <button class="btn" onclick="scrollToQuiz()">Obtenez Votre Simulation Gratuite</button>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems">
+        <div class="container">
+            <h2>Vos Défis Quotidiens</h2>
+            <p>La désinfection chimique coûte trop cher. Voici comment SteriPro les résout.</p>
+            
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <h3>👔 Pour les Directeurs</h3>
+                    <p>Risque d'infections nosocomiales menaçant la réputation de votre établissement et pression réglementaire pour maintenir des normes strictes.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>💰 Pour les DAF</h3>
+                    <p>1 heure de désinfection chimique = 500-800 DT en consommables. Pas d'investissement lourd avec nos forfaits tout inclus dès 500 DT/mois.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🧬 Pour l'Hygiène</h3>
+                    <p>Inefficacité contre certaines souches résistantes, temps d'attente long (1h+), absence de traçabilité et risques de corrosion du matériel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2>SteriPro vs Désinfection Chimique</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Désinfection Chimique</th>
+                        <th>SteriPro UV-C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Temps (30m²)</strong></td>
+                        <td>60 minutes</td>
+                        <td><span class="check-mark">✓ 10 minutes</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Efficacité</strong></td>
+                        <td>99.9% (variable)</td>
+                        <td><span class="check-mark">✓ 99.9999% (Log₆)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Résidus Chimiques</strong></td>
+                        <td>Oui (corrosifs)</td>
+                        <td><span class="check-mark">✓ Zéro</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coût Mensuel (4x)</strong></td>
+                        <td>2,000+ DT</td>
+                        <td><span class="check-mark">✓ Dès 500 DT</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Traçabilité</strong></td>
+                        <td>Manuelle/absente</td>
+                        <td><span class="check-mark">✓ Rapports auto</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Impact Matériel</strong></td>
+                        <td>Corrosion à long terme</td>
+                        <td><span class="check-mark">✓ Non-corrosif</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Forfaits Tout Inclus</h2>
+            <p>Excellence, Sérénité, Économie – Sans Investissement Initial</p>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>📦 Essentiel</h3>
+                    <div class="pricing-price">500 <span>DT/mois</span></div>
+                    <ul>
+                        <li>1 intervention mensuelle</li>
+                        <li>Jusqu'à 120m²</li>
+                        <li>Maintenance incluse</li>
+                        <li>Rapport certifié</li>
+                        <li>Support 24/7</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToQuiz()">Choisir</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">POPULAIRE</div>
+                    <h3>🚀 Performance</h3>
+                    <div class="pricing-price">900 <span>DT/mois</span></div>
+                    <ul>
+                        <li>2 interventions mensuelles</li>
+                        <li>Tous les avantages Essentiel</li>
+                        <li>Priorité 24h</li>
+                        <li>Rapports détaillés</li>
+                        <li>Support prioritaire</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToQuiz()">Choisir</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>👑 Premium</h3>
+                    <div class="pricing-price">1,500 <span>DT/mois</span></div>
+                    <ul>
+                        <li>4 interventions (hebdo)</li>
+                        <li>Tous les avantages</li>
+                        <li>Analyses bactério trimestriel</li>
+                        <li>Gestionnaire dédié</li>
+                        <li>Garantie max</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToQuiz()">Choisir</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="social-proof">
+        <div class="container">
+            <h2>Le Choix des Établissements Leaders</h2>
+            <p>Ils nous font confiance en Tunisie</p>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/a5e94333-1717-40ad-a663-82d4d6e3ca23" alt="Partenaires ICEEM">
+                </div>
+            </div>
+
+            <h2 style="margin-top: 60px; margin-bottom: 40px;">Témoignages Clients</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p class="testimonial-text">"On remplace 1h de désinfection chimique par 10 min de robot UV-C : zéro résidu, zéro nocivité pour le matériel médical, gain de temps immédiat, efficacité prouvée et économie sur les produits."</p>
+                    <p class="testimonial-author">— Dr. Souha, Polyclinique Hammamet</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Depuis que nous utilisons les services d'ICEEM Désinfection, nous avons constaté un gain de temps extraordinaire et une efficacité hors norme (les résultats sont toujours négatifs) et sans produits chimiques donc non corrosifs pour le matériel médical."</p>
+                    <p class="testimonial-author">— Clinique Internationale Ophtalmologique du Lac</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz" id="quiz-section">
+        <div class="quiz-container">
+            <h2>🎯 Découvrez Votre Solution Personnalisée</h2>
+            <p style="text-align: center; margin-bottom: 30px; opacity: 0.95;">Obtenez votre prix estimatif en 60 secondes</p>
+            
+            <div id="quiz-content">
+                <!-- Question 1 -->
+                <div class="quiz-step" id="step1">
+                    <h3>Question 1: Quel est votre rôle ?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectRole(this, 'directeur')">👔 Directeur/Propriétaire de Clinique</div>
+                        <div class="quiz-option" onclick="selectRole(this, 'daf')">💰 Directeur Financier</div>
+                        <div class="quiz-option" onclick="selectRole(this, 'hygiene')">🧬 Responsable Hygiène/Qualité</div>
+                        <div class="quiz-option" onclick="selectRole(this, 'autre')">📋 Autre</div>
+                    </div>
+                    <button class="quiz-btn" onclick="nextStep(2)">Suivant →</button>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-step" id="step2" style="display: none;">
+                    <h3>Question 2: Surface à désinfecter ?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectSurface(this, 50)">📍 Moins de 50m² (1 salle)</div>
+                        <div class="quiz-option" onclick="selectSurface(this, 150)">📍 50-150m² (2-3 salles)</div>
+                        <div class="quiz-option" onclick="selectSurface(this, 300)">📍 150-300m² (4-6 salles)</div>
+                        <div class="quiz-option" onclick="selectSurface(this, 500)">📍 Plus de 300m² (bloc)</div>
+                    </div>
+                    <button class="quiz-btn" onclick="nextStep(3)">Suivant →</button>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-step" id="step3" style="display: none;">
+                    <h3>Question 3: Fréquence de désinfection ?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectFrequency(this, 1)">📅 Mensuelle (1x/mois)</div>
+                        <div class="quiz-option" onclick="selectFrequency(this, 2)">📅 Bi-mensuelle (2x/mois)</div>
+                        <div class="quiz-option" onclick="selectFrequency(this, 4)">📅 Hebdomadaire (4x/mois)</div>
+                        <div class="quiz-option" onclick="selectFrequency(this, 8)">📅 Quotidienne (8+/mois)</div>
+                    </div>
+                    <button class="quiz-btn" onclick="calculateResult()">Voir Mon Estimation →</button>
+                </div>
+
+                <!-- Result -->
+                <div class="quiz-result" id="quiz-result">
+                    <h3>Votre Solution Recommandée</h3>
+                    <div class="result-value" id="result-package">Forfait Performance</div>
+                    <p style="font-size: 16px; margin: 16px 0;">
+                        <strong id="result-price">900 DT/mois</strong>
+                    </p>
+                    <div class="result-subtext">
+                        <strong style="color: var(--color-primary); font-size: 16px;">Économie estimée :</strong><br>
+                        <strong id="result-savings">1,100 DT/mois</strong> vs désinfection chimique<br>
+                        <strong style="color: var(--color-success); font-size: 14px;">= 13,200 DT/an d'économies !</strong>
+                    </div>
+                    <button class="quiz-btn" onclick="scrollToContact()" style="background: white; color: var(--color-primary); margin-top: 20px; font-weight: 600;">
+                        ✅ Réservez Votre Audit Gratuit
+                    </button>
+                    <p style="margin-top: 16px; font-size: 13px; opacity: 0.9;">Démo 15 min + Mesure bactérienne avant/après</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2>Questions Fréquentes</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Le robot est-il sûr pour le personnel et les patients ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Oui. Le système fonctionne uniquement en l'absence de personnes grâce à des capteurs de présence et une minuterie programmable. Il n'émet aucun produit chimique et ne laisse aucun résidu.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Quelle est la certification officielle ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Notre robot est certifié CE, ISO 15858 et validé par le Ministère de la Santé Tunisien pour la désinfection des établissements de soins.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Location ou achat ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Les deux options sont disponibles. Location mensuelle dès 500 DT selon surface et fréquence. Achat sur devis avec garantie 2 ans et maintenance incluse la 1ère année.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Puis-je tester le robot avant engagement ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Oui. Nous proposons une démonstration gratuite de 15 minutes dans vos locaux avec mesure bactérienne avant/après. Réservation 7j/7 de 7h à 20h.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Quand puis-je réutiliser la salle après désinfection ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Immédiatement. Dès que le cycle UV-C de 15 minutes est terminé et que le voyant vert s'allume, la pièce est sûre et accessible.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Délai d'intervention en Tunisie ?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Grand Tunis sous 24h. Dans un rayon de 300 km (Sfax, Sousse, Bizerte): 48-72h. Les prix incluent le déplacement dans un rayon de 30 km.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact-section">
+        <div class="container">
+            <h2>🎁 Offre Spéciale Limitée</h2>
+            <p>Audit Gratuit + Mesure Bactérienne + 10% de Réduction sur le 1er Mois</p>
+            <p class="urgency-text">⏰ Seulement 5 audits gratuits disponibles ce mois-ci</p>
+            <button class="btn" onclick="openWhatsapp()">📞 Réservez Votre Audit Gratuit</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>📍 ICEEM</h3>
+                    <p>19 Rue Akthal, El Menzah 1-1004<br>Tunis, Tunisie</p>
+                </div>
+                <div class="footer-section">
+                    <h3>📞 Contact</h3>
+                    <p><a href="tel:+21629905268">+216 29 905 268</a></p>
+                    <p><a href="tel:+21629399919">+216 29 399 919</a></p>
+                    <p><a href="mailto:kd@iceem.tn">kd@iceem.tn</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>🌐 Web</h3>
+                    <p><a href="https://www.iceem.tn" target="_blank">www.iceem.tn</a></p>
+                    <p><a href="https://wa.me/21629905268" target="_blank">WhatsApp</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ICEEM Désinfection. Tous droits réservés. | Certifié CE & ISO 15858 | Validé par le Ministère de la Santé</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let quizData = {
+            role: '',
+            surface: 0,
+            frequency: 1
+        };
+
+        function scrollToQuiz() {
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectRole(elem, role) {
+            document.querySelectorAll('#step1 .quiz-option').forEach(e => e.classList.remove('selected'));
+            elem.classList.add('selected');
+            quizData.role = role;
+        }
+
+        function selectSurface(elem, surface) {
+            document.querySelectorAll('#step2 .quiz-option').forEach(e => e.classList.remove('selected'));
+            elem.classList.add('selected');
+            quizData.surface = surface;
+        }
+
+        function selectFrequency(elem, frequency) {
+            document.querySelectorAll('#step3 .quiz-option').forEach(e => e.classList.remove('selected'));
+            elem.classList.add('selected');
+            quizData.frequency = frequency;
+        }
+
+        function nextStep(step) {
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`step${i}`).style.display = 'none';
+            }
+            document.getElementById(`step${step}`).style.display = 'block';
+            window.scrollTo({ top: document.getElementById('quiz-section').offsetTop + 100, behavior: 'smooth' });
+        }
+
+        function calculateResult() {
+            let basePrice = 500;
+            let package = 'Forfait Essentiel';
+            let savings = 1200;
+
+            if (quizData.frequency >= 2 && quizData.frequency < 4) {
+                basePrice = 900;
+                package = 'Forfait Performance';
+                savings = 1100;
+            } else if (quizData.frequency >= 4) {
+                basePrice = 1500;
+                package = 'Forfait Premium';
+                savings = 500;
+            }
+
+            if (quizData.surface > 150) {
+                basePrice += 200;
+                savings -= 200;
+            }
+
+            document.getElementById('result-package').textContent = package;
+            document.getElementById('result-price').textContent = basePrice + ' DT/mois';
+            document.getElementById('result-savings').textContent = savings + ' DT/mois';
+
+            document.getElementById('quiz-content').style.display = 'none';
+            document.getElementById('quiz-result').classList.add('show');
+        }
+
+        function toggleFaq(element) {
+            element.parentElement.classList.toggle('active');
+        }
+
+        function openWhatsapp() {
+            const phone = '21629905268';
+            const message = encodeURIComponent('Bonjour, je souhaite réserver mon audit gratuit ICEEM SteriPro.');
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        // Auto-scroll to section on anchor
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#quiz') {
+                scrollToQuiz();
+            }
+        });
+    </script>
+
+</body>
+</html>
